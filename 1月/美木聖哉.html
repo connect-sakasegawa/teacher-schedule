@@ -68,7 +68,7 @@ h2{font-size:18px;font-weight:600;margin-bottom:4px}
     </div>
   </div>
   <div class="sending" id="sending">送信中...</div>
-  <div class="done" id="done"><div class="no-print"><h3>送信完了</h3><p>美木聖哉 先生のスケジュール表を受付いたしました。<br><br>下の「お控え」を<b>画像またはPDFで保存</b>して、お手元に残してください。<br><br>スケジュールに変更がある場合は、速やかにJANDIでご連絡ください。</p></div><div class="receipt" id="receipt"></div><div class="save-btns no-print"><button class="btn-save" onclick="saveImage()">画像で保存</button><button class="btn-save sub2" onclick="window.print()">印刷・PDFで保存</button></div><p class="save-note no-print">※ボタンがうまく動かない場合は、この画面をスクリーンショットして保存してください。<br>※JANDIの中で開いている場合は、右上（または右下）のメニューから「ブラウザで開く」を選ぶと保存しやすくなります。</p></div></div><div class="img-ov no-print" id="img-ov"><p>画像を<b>長押し</b>して「写真に保存」<br>（または「画像を保存」）を選んでください。</p><img id="img-out" alt="お控え"><br><a id="img-dl" style="color:#fff;font-size:13px">パソコンの方はこちらをクリックしてダウンロード</a><br><button onclick="document.getElementById('img-ov').style.display='none'">閉じる</button></div><script>
+  <div class="done" id="done"><div class="no-print"><h3>送信完了</h3><p>美木聖哉 先生のスケジュール表を受付いたしました。<br><br>下の「お控え」を<b>画像またはPDFで保存</b>して、お手元に残してください。<br><br>こちらの内容をもとに時間割を作成いたします。スケジュールに変更がある場合は、教室までJANDIでご連絡ください。</p></div><div class="receipt" id="receipt"></div><div class="save-btns no-print"><button class="btn-save" onclick="saveImage()">画像で保存</button><button class="btn-save sub2" onclick="window.print()">印刷・PDFで保存</button></div><p class="save-note no-print">※ボタンがうまく動かない場合は、この画面をスクリーンショットして保存してください。<br>※JANDIの中で開いている場合は、右上（または右下）のメニューから「ブラウザで開く」を選ぶと保存しやすくなります。</p></div></div><div class="img-ov no-print" id="img-ov"><p>画像を<b>長押し</b>して「写真に保存」<br>（または「画像を保存」）を選んでください。</p><img id="img-out" alt="お控え"><br><a id="img-dl" style="color:#fff;font-size:13px">パソコンの方はこちらをクリックしてダウンロード</a><br><button onclick="document.getElementById('img-ov').style.display='none'">閉じる</button></div><script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxpxf4ABspzS2q7iz1HrCKDqHj14AvlVXZH_sqnUND_UZNXgHiLB4gKdrq990ZDsJ6LrQ/exec";
 const TEACHER_NAME="美木聖哉";
 const SAVE_KEY='schedule_1月_'+TEACHER_NAME;
@@ -178,13 +178,13 @@ function buildReceipt(ts){
     rows+=`<tr><td class="d ${cls}">${d.getMonth()+1}/${d.getDate()}（${weeks[dow]}）</td>${cells}</tr>`;
   });
   const head='<tr><th>日付</th>'+times.map(t=>`<th>${t.label}</th>`).join('')+'</tr>';
-  const timeList=times.map(t=>t.label+' '+t.time).join('　');
+  const timeList=times.map(t=>'<span style="white-space:nowrap">'+t.label+' '+t.time+'</span>').join('　');
   document.getElementById('receipt').innerHTML=
    `<div class="rc-head"><div class="rc-title">冬期講習 出勤希望のお控え（1月分）</div>`+
    `<div class="rc-meta">${TEACHER_NAME} 先生<br>送信日時：${String(ts).replace(/:\d\d$/,'')}</div></div>`+
    `<div class="rc-total" style="font-weight:400;font-size:12px;color:#666">（○＝出勤可能　×＝出勤不可）</div>`+
    `<table class="rc-tbl">${head}${rows}</table>`+
-   `<div class="rc-foot">時間：${timeList}<br>個別指導塾コネクト　※変更がある場合はJANDIでご連絡ください。</div>`;
+   `<div class="rc-foot">時間：${timeList}</div>`;
 }
 function loadH2C(){
   return new Promise((ok,ng)=>{
